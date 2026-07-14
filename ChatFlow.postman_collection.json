@@ -1,0 +1,103 @@
+{
+	"info": {
+		"_postman_id": "8482f6e9-b5ab-4c28-bb8d-fa684de5db9d",
+		"name": "ChatFlow REST API Collection",
+		"description": "Postman Collection for testing ChatFlow real-time messaging application REST APIs.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{BASE_URL}}/health",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"health"
+					]
+				},
+				"description": "Verifies that the backend server is running and database connectivity is healthy."
+			},
+			"response": []
+		},
+		{
+			"name": "Get Chat History",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{BASE_URL}}/api/messages",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"messages"
+					]
+				},
+				"description": "Retrieves the complete message history sorted in chronological order."
+			},
+			"response": []
+		},
+		{
+			"name": "Send Message",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"username\": \"Alice\",\n    \"message\": \"Hello world from Postman REST API!\"\n}"
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/messages",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"messages"
+					]
+				},
+				"description": "Saves a message to MongoDB and immediately broadcasts it to all active socket connections."
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "BASE_URL",
+			"value": "http://localhost:5000",
+			"type": "string"
+		}
+	]
+}
