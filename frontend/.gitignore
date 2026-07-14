@@ -26,7 +26,6 @@ dist-ssr/
 
 # Env files
 .env
-.env.production
 .env.development
 .env.local
 .env.development.local

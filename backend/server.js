@@ -22,10 +22,31 @@ const logger = require('./src/utils/logger');
 const app = express();
 const server = http.createServer(app);
 
+// Robust CORS configuration supporting credentialed requests
+const corsOrigin = (origin, callback) => {
+  const clientUrl = process.env.CLIENT_URL;
+  
+  if (!origin) {
+    return callback(null, true);
+  }
+
+  // Check if origin is a local address or ends with vercel.app
+  const isLocal = origin.startsWith('http://localhost') || origin.startsWith('http://127.0.0.1');
+  const isVercel = origin.endsWith('.vercel.app');
+
+  if (isLocal || isVercel || !clientUrl || clientUrl === '*' || origin === clientUrl || process.env.NODE_ENV !== 'production') {
+    // Echo back the requesting origin to satisfy Access-Control-Allow-Credentials: true
+    callback(null, true);
+  } else {
+    // Fail or fallback
+    callback(null, clientUrl);
+  }
+};
+
 // Setup Socket.io with CORS configuration
 const io = socketio(server, {
   cors: {
-    origin: process.env.CLIENT_URL || '*',
+    origin: corsOrigin,
     methods: ['GET', 'POST'],
     credentials: true
   },
@@ -41,7 +62,7 @@ connectDB();
 
 // Middlewares
 app.use(cors({
-  origin: process.env.CLIENT_URL || '*',
+  origin: corsOrigin,
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   credentials: true
 }));

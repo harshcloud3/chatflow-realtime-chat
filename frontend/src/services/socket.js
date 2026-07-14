@@ -10,6 +10,7 @@ export const socket = io(SOCKET_URL, {
   reconnectionDelay: 1000,
   reconnectionDelayMax: 5000,
   timeout: 20000,
+  transports: ['polling', 'websocket'],
 });
 
 // Logs connection events for easier debugging
